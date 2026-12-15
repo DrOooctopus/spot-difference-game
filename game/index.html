@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirrorharbor — Spot the Difference</title>
+<style>
+  html,body{margin:0;padding:0;background:#101826;color:#f4ead8;font-family:Georgia,'Times New Roman',serif}
+  #wrap{max-width:1280px;margin:0 auto;padding:10px 14px 14px;box-sizing:border-box}
+  header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  h1{font-size:30px;margin:2px 0;letter-spacing:.5px;color:#ffd98a}
+  h1 small{display:block;font-size:13px;color:#b9c6dd;letter-spacing:2px;text-transform:uppercase}
+  .stat{background:#1b2740;border:1px solid #33466b;border-radius:12px;padding:6px 14px;text-align:center;min-width:86px}
+  .stat b{display:block;font-size:22px;color:#fff}
+  .stat span{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9fb2d0}
+  #remainStat{background:#5a2d1d;border-color:#a85a33}
+  #remainStat b{color:#ffd98a}
+  #timerStat.low b{color:#ff7a6b}
+  button{background:#24365a;color:#f4ead8;border:1px solid #48608f;border-radius:10px;
+    padding:9px 16px;font-family:inherit;font-size:15px;cursor:pointer}
+  button:hover{background:#2e4570}
+  button:disabled{opacity:.45;cursor:default}
+  button.primary{background:#b4652a;border-color:#e09a55;color:#fff8ec}
+  canvas{display:block;width:100%;height:auto;border-radius:14px;background:#0b1220;
+    box-shadow:0 10px 34px rgba(0,0,0,.5);touch-action:manipulation;cursor:crosshair}
+  #bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  #msg{flex:1;min-width:220px;font-size:16px;color:#d8e2f2}
+  .keys{font-size:13px;color:#8fa2c0}
+  .dot{width:30px;height:30px;border-radius:50%;padding:0;font-size:14px}
+  .dot.on{background:#b4652a;border-color:#e09a55;color:#fff}
+  .dot.locked{opacity:.35}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <header>
+    <h1>Mirrorharbor<small>spot the difference</small></h1>
+    <div class="stat"><b id="levelName">Harbor Dawn</b><span id="levelSub">level 1 of 6</span></div>
+    <div class="stat" id="remainStat"><b id="remain">5 remain</b><span id="foundCount">0 of 5 found</span></div>
+    <div class="stat" id="timerStat"><b id="timer">2:30</b><span>time left</span></div>
+    <div class="stat"><b id="score">0</b><span>score</span></div>
+    <div class="stat"><b id="streak">x0</b><span>streak</span></div>
+    <div class="stat"><b id="best">0</b><span>best score</span></div>
+  </header>
+  <canvas id="game" width="1252" height="560" aria-label="Two near identical harbor scenes side by side. Click a difference in either picture."></canvas>
+  <div id="bar">
+    <button id="hintBtn" class="primary">Hint (H) · 3</button>
+    <button id="lensBtn">Magnifier (M)</button>
+    <button id="pauseBtn">Pause (P)</button>
+    <button id="restartBtn">Restart (R)</button>
+    <button id="soundBtn">Sound on</button>
+    <span id="levels"></span>
+    <div id="msg">Click a difference in either picture. Wrong clicks cost 5 seconds.</div>
+  </div>
+  <div class="keys">Keyboard: arrow keys move the ring, Tab switches picture, Enter marks a spot, H hint, M magnifier, P pause, R restart, N next level. Touch and mouse work too. Hold the magnifier over fine detail.</div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
